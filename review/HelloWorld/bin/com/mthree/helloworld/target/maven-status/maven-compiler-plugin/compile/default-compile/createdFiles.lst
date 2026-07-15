@@ -1,0 +1,8 @@
+ui\UserIOConsoleImpl.class
+DAO\AddressBookDaoImpl.class
+ui\AddressBookView.class
+ui\UserIO.class
+controller\AddressBookController.class
+dto\Address.class
+com\softwareguild\addressbook\AddressBookApp.class
+DAO\AddressBookDao.class

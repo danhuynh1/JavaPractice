@@ -1,0 +1,2 @@
+understanding how cloud services work in general
+availbility zones.. regions.. latency.. making something avail

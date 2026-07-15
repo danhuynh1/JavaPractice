@@ -1,0 +1,192 @@
+   <div class="container">
+      <h1>Edit Vehicle</h1>
+      <form
+        action="/admin/vehicles/editVehicle"
+        id="edit-vehicle-form"
+        method="POST"
+      >
+        <div id="form-element-container">
+          <div>
+            <label for="make">Make</label>
+            <!-- th:onchange='" -->
+            <select class="form-control" id="make" name="makeName">
+              <option selected disabled>Select Make</option>
+              <option
+                th:if="${(param.makeName == null)}"
+                th:each="make : ${makes}"
+                th:value="${make.makeName}"
+                th:text="${make.makeName}"
+                th:selected="${make.makeName == vehicle.make.makeName}"
+              ></option>
+              <option
+                th:unless="${(param.makeName == null)}"
+                th:each="make : ${makes}"
+                th:value="${make.makeName}"
+                th:text="${make.makeName}"
+                th:selected="${make.makeName == param.makeName[0]}"
+              ></option>
+            </select>
+          </div>
+          <input type="hidden" id="modelsEmpty" th:value="${models.empty}" />
+          <div>
+            <label for="model">Model</label>
+            <select class="form-control" id="model" name="modelName">
+              <option selected disabled>Select Model</option>
+              <option
+                th:each="model : ${models}"
+                th:value="${model.modelName}"
+                th:text="${model.modelName}"
+                th:selected="${model.modelName == vehicle.model.modelName}"
+              ></option>
+            </select>
+          </div>
+        </div>
+
+        <div id="form-element-container">
+          <div>
+            <label for="bodyStyle">Body Style</label>
+            <input
+              type="text"
+              name="bodyStyle"
+              id="bodyStyle"
+              class="form-control"
+              th:value="${vehicle.bodyStyle}"
+            />
+          </div>
+
+          <div>
+            <label for="year">Year</label>
+            <input
+              type="text"
+              name="year"
+              id="year"
+              class="form-control"
+              th:value="${vehicle.year}"
+            />
+          </div>
+        </div>
+
+        <div id="form-element-container">
+          <div>
+            <label for="transmission">Transmission</label>
+            <input
+              type="text"
+              name="transmission"
+              id="transmission"
+              class="form-control"
+              th:value="${vehicle.transmission}"
+            />
+          </div>
+          <div>
+            <label for="color">Color</label>
+            <input
+              type="text"
+              name="color"
+              id="color"
+              class="form-control"
+              th:value="${vehicle.color}"
+            />
+          </div>
+        </div>
+
+        <div id="form-element-container">
+          <div>
+            <label for="mileage">Mileage</label>
+            <input
+              type="text"
+              name="mileage"
+              id="mileage"
+              class="form-control"
+              th:value="${vehicle.mileage}"
+            />
+          </div>
+          <div>
+            <label for="VIN">VIN #</label>
+            <input
+              type="text"
+              name="VIN"
+              id="VIN"
+              class="form-control"
+              th:value="${vehicle.VIN}"
+            />
+          </div>
+        </div>
+
+        <div id="form-element-container">
+          <div>
+            <label for="interior">Interior</label>
+            <input
+              type="text"
+              name="interior"
+              id="interior"
+              class="form-control"
+              th:value="${vehicle.interior}"
+            />
+          </div>
+
+          <div>
+            <label for="isFeatured">Featured</label>
+            <select class="form-control" id="isFeatured" name="isFeatured">
+              <option th:selected="${vehicle.featured==true}" value="true">
+                Featured
+              </option>
+              <option th:selected="${vehicle.featured==false}" value="false">
+                Not Featured
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div id="form-element-container">
+          <div>
+            <label for="MSRP">MSRP</label>
+            <input
+              type="text"
+              name="MSRP"
+              id="MSRP"
+              class="form-control"
+              th:value="${vehicle.MSRP}"
+            />
+          </div>
+          <div>
+            <label for="salePrice">Sale Price</label>
+            <input
+              type="text"
+              name="salePrice"
+              id="salePrice"
+              class="form-control"
+              th:value="${vehicle.salePrice}"
+            />
+          </div>
+        </div>
+        <label for="DESCRIPTION">Description</label>
+        <textarea
+          type="text"
+          name="DESCRIPTION"
+          id="DESCRIPTION"
+          class="form-control"
+          th:text="${vehicle.DESCRIPTION}"
+        ></textarea>
+        <input
+          type="hidden"
+          id="vehicleId"
+          name="vehicleId"
+          th:value="${vehicle.vehicleId}"
+        />
+        <div>
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="submit" class="btn btn-danger">
+            <a
+              href="#"
+              th:href="@{/admin/deleteVehicle(id=${vehicle.vehicleId})}"
+              >Delete</a
+            >
+          </button>
+          <input
+            type="hidden"
+            name="userName"
+            th:value="${#httpServletRequest.remoteUser}"
+          />
+        </div>
+      </form>
+    </div>

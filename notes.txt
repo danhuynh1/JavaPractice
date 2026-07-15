@@ -1,0 +1,13 @@
+Table
+A grouping of data in a database: definitions of stuff
+
+Row : record: an item in the table
+
+Attribute: a fact in the table, size/type of data
+
+primary keys
+
+atomicity all or nothing
+consitnet : cant see until condition
+Isolation : 
+Durability : data surviving 

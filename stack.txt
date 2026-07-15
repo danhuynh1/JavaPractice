@@ -1,0 +1,12 @@
+var1
+
+method m1{
+int variable =2
+method(variable){
+a =4
+return
+}
+variable a 
+}
+
+
